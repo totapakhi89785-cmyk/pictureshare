@@ -79,7 +79,7 @@ async function loadGallery(){
   const gallery=$("gallery");gallery.innerHTML='<div class="empty">Loading your moments…</div>';
   try{const r=await api("gallery");const photos=r.photos||[];$("photoCount").textContent=`${photos.length} ${photos.length===1?"photo":"photos"}`;
     if(!photos.length){gallery.innerHTML='<div class="empty">No moments yet. Check back soon ✦</div>';return;}
-    gallery.innerHTML=photos.map(p=>`<article class="photo-card"><img loading="lazy" src="${escapeAttr(p.imageUrl)}" alt="${escapeAttr(p.name)}"><div class="photo-info"><span class="photo-name" title="${escapeAttr(p.name)}">${escapeHtml(p.name)}</span><a class="Download" href="${escapeAttr(p.downloadUrl)}" target="_blank" rel="noopener">Download ↓</a></div></article>`).join("");
+    gallery.innerHTML=photos.map(p=>`<article class="photo-card"><img loading="lazy" src="${escapeAttr(p.imageUrl)}" alt="${escapeAttr(p.name)}"><div class="photo-info"><span class="photo-name" title="${escapeAttr(p.name)}">${escapeHtml(p.name)}</span><a class="download" href="${escapeAttr(p.downloadUrl)}" target="_blank" rel="noopener">Download ↓</a></div></article>`).join("");
   }catch(err){$("photoCount").textContent="Could not load photos";gallery.innerHTML=`<div class="empty">${escapeHtml(err.message)}</div>`;}
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
