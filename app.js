@@ -25,28 +25,53 @@ $("loginForm").addEventListener("submit",async e=>{
   finally{btn.disabled=false;btn.textContent="Login";}
 });
 $("logoutBtn").addEventListener("click",()=>{adminToken=null;hideModal("uploadModal")});
-$("photoFile").addEventListener("change",()=>{$("fileLabel").textContent=$("photoFile").files[0]?.name||"Choose an image";$("uploadMessage").textContent="";});
+$("photoFile").addEventListener("change",()=>{
+  const files=Array.from($("photoFile").files || []);
+  $("fileLabel").textContent=files.length ? `${files.length} photos selected` : "Choose photos";
+  $("selectedFiles").textContent=files.map(f=>f.name).join(" · ");
+  $("uploadMessage").textContent="";
+});
 $("uploadForm").addEventListener("submit",async e=>{
-  e.preventDefault();const file=$("photoFile").files[0],msg=$("uploadMessage"),btn=$("uploadBtn");
-  if(!file)return;
-  if(!["image/jpeg","image/png","image/gif","image/webp"].includes(file.type)){msg.textContent="Choose a JPG, PNG, GIF or WEBP image.";return;}
-  if(file.size>MAX_FILE_SIZE){msg.textContent="Image must be 8 MB or smaller.";return;}
-  btn.disabled=true;btn.textContent="Uploading…";msg.style.color="#c9b5ff";msg.textContent="Preparing secure upload…";
+  e.preventDefault();
+  const files=Array.from($("photoFile").files || []),msg=$("uploadMessage"),btn=$("uploadBtn");
+  if(!files.length){msg.textContent="Please choose at least one photo.";return;}
+  const allowed=["image/jpeg","image/png","image/gif","image/webp"];
+  const invalid=files.find(f=>!allowed.includes(f.type));
+  if(invalid){msg.textContent=`${invalid.name}: choose a JPG, PNG, GIF or WEBP image.`;return;}
+  const tooLarge=files.find(f=>f.size>MAX_FILE_SIZE);
+  if(tooLarge){msg.textContent=`${tooLarge.name}: image must be 8 MB or smaller.`;return;}
+
+  btn.disabled=true;btn.textContent="Uploading photos…";msg.style.color="#c9b5ff";
   $("progressWrap").hidden=false;setProgress(0);
+  let completed=0;
   try{
-    const started=await api("startUpload",{token:adminToken,fileName:file.name,mimeType:file.type,fileSize:file.size});
-    let offset=0;
-    while(offset<file.size){
-      const end=Math.min(offset+CHUNK_SIZE,file.size);
-      const chunk=file.slice(offset,end);
-      const base64=await blobToBase64(chunk);
-      const result=await api("uploadChunk",{token:adminToken,uploadId:started.uploadId,offset,base64Data:base64});
-      offset=end;setProgress(Math.round(offset/file.size*100));
-      if(result.complete){break;}
+    for(let i=0;i<files.length;i++){
+      const file=files[i];
+      msg.textContent=`Uploading ${i+1} of ${files.length}: ${file.name}`;
+      const started=await api("startUpload",{token:adminToken,fileName:file.name,mimeType:file.type,fileSize:file.size});
+      let offset=0;
+      while(offset<file.size){
+        const end=Math.min(offset+CHUNK_SIZE,file.size);
+        const base64=await blobToBase64(file.slice(offset,end));
+        const result=await api("uploadChunk",{token:adminToken,uploadId:started.uploadId,offset,base64Data:base64});
+        offset=end;
+        const overall=((completed + offset/file.size)/files.length)*100;
+        setProgress(Math.round(overall));
+        if(result.complete)break;
+      }
+      completed++;
     }
-    msg.style.color="#a8edc0";msg.textContent="Photo uploaded successfully!";$("uploadForm").reset();$("fileLabel").textContent="Choose an image";await loadGallery();
-  }catch(err){msg.style.color="#ffb3bc";msg.textContent=err.message;}
-  finally{btn.disabled=false;btn.textContent="Upload photo";}
+    msg.style.color="#a8edc0";
+    msg.textContent=`Successfully uploaded ${completed} ${completed===1?"photo":"photos"}!`;
+    $("uploadForm").reset();$("fileLabel").textContent="Choose photos";$("selectedFiles").textContent="";
+    await loadGallery();
+  }catch(err){
+    msg.style.color="#ffb3bc";
+    msg.textContent=`Upload stopped after ${completed} of ${files.length} photos: ${err.message}`;
+    await loadGallery();
+  }finally{
+    btn.disabled=false;btn.textContent="Upload photos";
+  }
 });
 function setProgress(n){$("progressBar").style.width=n+"%";$("progressText").textContent=n+"%";}
 function blobToBase64(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(",")[1]);r.onerror=reject;r.readAsDataURL(blob);});}
