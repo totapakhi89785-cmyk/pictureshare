@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1d">
+  <title>Moments — Photo Sharing</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Moments<span>.</span></a>
+    <button class="btn btn-outline" id="adminOpen">Admin Login</button>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><i></i> A little place for memories</div>
+      <h1>Every moment<br><span>deserves to stay.</span></h1>
+      <p>A simple space to view and download shared memories.</p>
+    </section>
+    <section class="gallery-head">
+      <div><h2>Latest moments</h2><p id="photoCount">Loading photos…</p></div>
+      <button class="btn btn-outline" id="refreshBtn">↻ Refresh</button>
+    </section>
+    <div id="gallery" class="gallery"><div class="empty">Loading your moments…</div></div>
+  </main>
+  <footer>Made for memories <span>✦</span></footer>
+
+  <div class="modal-backdrop" id="loginModal" hidden>
+    <section class="modal">
+      <button class="close" data-close="loginModal" aria-label="Close">×</button>
+      <div class="modal-icon">✦</div><h2>Welcome back</h2>
+      <p>Sign in to manage your moments.</p>
+      <form id="loginForm">
+        <label for="password">Admin password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Enter admin password" required>
+        <button class="btn btn-primary full" id="loginBtn">Login</button>
+        <p class="message" id="loginMessage"></p>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="uploadModal" hidden>
+    <section class="modal modal-wide">
+      <button class="close" data-close="uploadModal" aria-label="Close">×</button>
+      <div class="modal-icon">＋</div><h2>Upload a moment</h2>
+      <p>Choose an image to add it to the public gallery.</p>
+      <form id="uploadForm">
+        <label class="dropzone" for="photoFile">
+          <span class="upload-symbol">↑</span><strong id="fileLabel">Choose an image</strong>
+          <small>JPG, PNG, GIF or WEBP · Up to 8 MB · Original quality</small>
+        </label>
+        <input id="photoFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp" hidden required>
+        <div class="progress-wrap" id="progressWrap" hidden><div class="progress-track"><div id="progressBar"></div></div><small id="progressText">0%</small></div>
+        <button class="btn btn-primary full" id="uploadBtn">Upload photo</button>
+        <p class="message" id="uploadMessage"></p>
+      </form>
+      <button class="btn btn-outline full logout" id="logoutBtn">Log out</button>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
