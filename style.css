@@ -12,3 +12,41 @@ footer{text-align:center;color:#817991;padding:24px;font-size:12px}footer span{c
 .progress-wrap{display:flex;align-items:center;gap:12px;margin-top:15px}.progress-wrap[hidden]{display:none}.progress-track{height:7px;background:#ffffff16;border-radius:99px;overflow:hidden;flex:1}.progress-track div{height:100%;width:0;background:linear-gradient(90deg,#9471e8,#c5a8ff);border-radius:99px;transition:width .15s}.progress-wrap small{color:#d5c2ff;font-size:11px;min-width:35px;text-align:right}
 @media(max-width:800px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:48px 0 60px}}@media(max-width:540px){.topbar{padding:0 18px;height:68px}.shell{padding:25px 18px 55px}.hero{padding:43px 0 55px}h1{letter-spacing:-2.5px}.gallery{grid-template-columns:1fr;gap:14px}.gallery-head h2{font-size:20px}.modal{padding:27px 22px}}
 .selected-files{margin-top:10px;color:var(--muted);font-size:11px;line-height:1.6;overflow-wrap:anywhere;max-height:88px;overflow:auto}
+
+/* Responsive Photo Grid */
+.gallery {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Tablet */
+@media (max-width: 800px) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 540px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .photo-card {
+    border-radius: 12px;
+  }
+
+  .photo-info {
+    padding: 9px;
+    gap: 6px;
+  }
+
+  .photo-name {
+    font-size: 11px;
+  }
+
+  .download {
+    font-size: 11px;
+  }
+}
+
