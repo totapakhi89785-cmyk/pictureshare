@@ -43,16 +43,17 @@
   <div class="modal-backdrop" id="uploadModal" hidden>
     <section class="modal modal-wide">
       <button class="close" data-close="uploadModal" aria-label="Close">×</button>
-      <div class="modal-icon">＋</div><h2>Upload a moment</h2>
-      <p>Choose an image to add it to the public gallery.</p>
+      <div class="modal-icon">＋</div><h2>Upload moments</h2>
+      <p>Select multiple images and upload them together.</p>
       <form id="uploadForm">
         <label class="dropzone" for="photoFile">
-          <span class="upload-symbol">↑</span><strong id="fileLabel">Choose an image</strong>
-          <small>JPG, PNG, GIF or WEBP · Up to 8 MB · Original quality</small>
+          <span class="upload-symbol">↑</span><strong id="fileLabel">Choose photos</strong>
+          <small>JPG, PNG, GIF or WEBP · Up to 8 MB each · Original quality</small>
         </label>
-        <input id="photoFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp" hidden required>
+        <input id="photoFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp" multiple hidden>
+        <div id="selectedFiles" class="selected-files" aria-live="polite"></div>
         <div class="progress-wrap" id="progressWrap" hidden><div class="progress-track"><div id="progressBar"></div></div><small id="progressText">0%</small></div>
-        <button class="btn btn-primary full" id="uploadBtn">Upload photo</button>
+        <button class="btn btn-primary full" id="uploadBtn">Upload photos</button>
         <p class="message" id="uploadMessage"></p>
       </form>
       <button class="btn btn-outline full logout" id="logoutBtn">Log out</button>
